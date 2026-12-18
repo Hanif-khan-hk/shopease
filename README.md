@@ -2,7 +2,7 @@
 
 A multi-page, stateful e-commerce app built with **React 18**, **React Router v6**, **React Context** and **Framer Motion**. It starts from a static HTML/CSS product card and turns it into a full storefront with filters, a cart saved between visits, checkout with form validation, dark mode and animated page transitions.
 
-![ShopEase home page](screenshots/home-light.png)
+![ShopEase home page](docs/screenshots/home-light.png)
 
 ---
 
@@ -113,27 +113,27 @@ The visual design follows the conventions of leading retail sites (Apple, Nike, 
 
 | Home (light) | Home (dark) |
 | --- | --- |
-| ![Home light](screenshots/home-light.png) | ![Home dark](screenshots/home-dark.png) |
+| ![Home light](docs/screenshots/home-light.png) | ![Home dark](docs/screenshots/home-dark.png) |
 
 | Loading skeletons | Filters + sort |
 | --- | --- |
-| ![Skeletons](screenshots/loading-skeletons.png) | ![Filtered](screenshots/home-filtered.png) |
+| ![Skeletons](docs/screenshots/loading-skeletons.png) | ![Filtered](docs/screenshots/home-filtered.png) |
 
 | Product detail | Product detail (dark) |
 | --- | --- |
-| ![Product detail](screenshots/product-detail.png) | ![Product detail dark](screenshots/product-detail-dark.png) |
+| ![Product detail](docs/screenshots/product-detail.png) | ![Product detail dark](docs/screenshots/product-detail-dark.png) |
 
 | Cart | Toast notification |
 | --- | --- |
-| ![Cart](screenshots/cart.png) | ![Toast](screenshots/toast.png) |
+| ![Cart](docs/screenshots/cart.png) | ![Toast](docs/screenshots/toast.png) |
 
 | Checkout validation | Order success |
 | --- | --- |
-| ![Checkout](screenshots/checkout-validation.png) | ![Success](screenshots/order-success.png) |
+| ![Checkout](docs/screenshots/checkout-validation.png) | ![Success](docs/screenshots/order-success.png) |
 
 | 404 page | Mobile home | Mobile filters drawer | Mobile cart |
 | --- | --- | --- | --- |
-| ![404](screenshots/not-found.png) | ![Mobile home](screenshots/mobile-home.png) | ![Mobile filters](screenshots/mobile-filters.png) | ![Mobile cart](screenshots/mobile-cart.png) |
+| ![404](docs/screenshots/not-found.png) | ![Mobile home](docs/screenshots/mobile-home.png) | ![Mobile filters](docs/screenshots/mobile-filters.png) | ![Mobile cart](docs/screenshots/mobile-cart.png) |
 
 ---
 

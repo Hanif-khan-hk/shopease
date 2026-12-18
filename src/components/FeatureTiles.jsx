@@ -4,7 +4,7 @@ import { sized } from '../utils/image';
 import SectionHeading from './SectionHeading';
 
 const TILES = [
-  { id: 9, label: 'Bestseller', text: 'Health tracking and GPS in an always-on design.' },
+  { id: 18, label: 'Bestseller', text: 'Point, shoot and hold the print in seconds.', focus: 'bottom' },
   { id: 15, label: 'Just in', text: 'Hot-swappable switches, PBT keycaps, cream finish.' },
 ];
 
@@ -14,15 +14,15 @@ export default function FeatureTiles() {
     <section className="section container" aria-labelledby="featured-title">
       <SectionHeading title="Featured" id="featured-title" />
       <div className="features-grid">
-        {TILES.map(({ id, label, text }) => {
+        {TILES.map(({ id, label, text, focus }) => {
           const p = productsData.find((x) => x.id === id);
           return (
             <Link key={id} to={`/product/${id}`} className="feature-tile">
               <span className="feature-tile__media">
                 <img
                   className="feature-tile__img"
-                  src={sized(p.image, 1200, 600)}
-                  srcSet={`${sized(p.image, 800, 400)} 800w, ${sized(p.image, 1200, 600)} 1200w, ${sized(p.image, 1600, 800)} 1600w`}
+                  src={sized(p.image, 1200, 600, 'crop', focus)}
+                  srcSet={`${sized(p.image, 800, 400, 'crop', focus)} 800w, ${sized(p.image, 1200, 600, 'crop', focus)} 1200w, ${sized(p.image, 1600, 800, 'crop', focus)} 1600w`}
                   sizes="(max-width: 899px) 100vw, 50vw"
                   alt=""
                   loading="lazy"

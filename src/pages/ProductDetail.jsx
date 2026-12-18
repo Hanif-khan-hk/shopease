@@ -39,10 +39,12 @@ function ProductInfo({ product }) {
   const off = discountPercent(product);
 
   const label = product.badge === 'New' ? 'Just in' : product.badge;
+  // A very wide photo (speaker, keyboard) is shown whole at its own shape, not squeezed into a square.
+  const wide = product.image.includes('fill=blur');
 
   return (
     <div className="detail">
-      <div className="detail__media">
+      <div className={`detail__media${wide ? ' detail__media--wide' : ''}`}>
         <ProductImage
           src={product.image}
           alt={product.title}
@@ -50,6 +52,7 @@ function ProductInfo({ product }) {
           eager
           sizes="(max-width: 899px) 100vw, 55vw"
           widths={[700, 1000, 1400]}
+          ratio={wide ? null : 1}
         />
       </div>
 

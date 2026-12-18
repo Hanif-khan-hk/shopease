@@ -17,9 +17,9 @@ export default function OfferBanner() {
         <Link to={url} className="promo__media" tabIndex={-1} aria-hidden="true">
           <img
             className="promo__img"
-            src={sized(product.image, 1000, 800)}
-            srcSet={`${sized(product.image, 700, 560)} 700w, ${sized(product.image, 1000, 800)} 1000w, ${sized(product.image, 1400, 1120)} 1400w`}
-            sizes="(max-width: 899px) 100vw, 50vw"
+            src={sized(product.image, 1000)}
+            srcSet={`${sized(product.image, 700)} 700w, ${sized(product.image, 1000)} 1000w, ${sized(product.image, 1400)} 1400w`}
+            sizes="(max-width: 899px) 100vw, 40vw"
             alt=""
             loading="lazy"
           />

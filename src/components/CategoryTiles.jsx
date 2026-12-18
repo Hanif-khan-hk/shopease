@@ -3,8 +3,8 @@ import { capitalize, pluralize } from '../utils/format';
 import { sized } from '../utils/image';
 import SectionHeading from './SectionHeading';
 
-// The photo that represents each category: chosen for clean, light backgrounds.
-const COVER_PRODUCT = { audio: 3, wearables: 12, accessories: 16, gadgets: 18 };
+// The photo that represents each category: landscape shots, so the 4:3 crop keeps the whole product.
+const COVER_PRODUCT = { audio: 1, wearables: 12, accessories: 16, gadgets: 17 };
 const coverFor = (cat) => productsData.find((p) => p.id === COVER_PRODUCT[cat])?.image ?? productsData.find((p) => p.category === cat)?.image;
 
 /** Photo-led category cards. Selecting one filters the product grid (and toggles off when selected again). */
@@ -27,8 +27,8 @@ export default function CategoryTiles({ categories, counts, selected, onSelect }
               <span className="category__media">
                 <img
                   className="category__img"
-                  src={sized(image, 600, 450)}
-                  srcSet={`${sized(image, 400, 300)} 400w, ${sized(image, 800, 600)} 800w`}
+                  src={sized(image, 600, 450, 'crop')}
+                  srcSet={`${sized(image, 400, 300, 'crop')} 400w, ${sized(image, 800, 600, 'crop')} 800w`}
                   sizes="(max-width: 899px) 50vw, 25vw"
                   alt=""
                   loading="lazy"

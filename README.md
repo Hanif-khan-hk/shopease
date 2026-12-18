@@ -93,7 +93,7 @@ The visual design follows the conventions of leading retail sites (Apple, Nike, 
 
 ### UI / UX
 - **Fully responsive.** Below 900px the sidebar becomes an off-canvas drawer, which closes with Esc, a tap outside or the close button. Phones get a 2-column grid.
-- **Dark mode toggle**, saved in `localStorage`. Until you choose, the app follows your OS theme. A small inline script applies the theme before React loads, so there's no white flash.
+- **Dark mode toggle**, saved in `localStorage`. The store always opens in light mode; switching to dark is remembered for your next visit. A small inline script applies the theme before React loads, so there's no white flash.
 - **Toast notifications** on add to cart and remove, with enter and exit animations, a progress bar and a "View cart" link.
 - **Loading skeletons** on the first product load, simulated with `setTimeout`.
 - **The current page's nav link is highlighted** using `NavLink`.
@@ -218,7 +218,7 @@ App
 
 ## Notes
 
-- Product photos are loaded from Unsplash. If an image can't load, for example offline, a labelled placeholder is shown instead.
+- Product photos are loaded from Unsplash at the exact size each spot needs. Very wide photos (the speaker and keyboards) are never cut off: in square frames the spare space is filled with a soft blur of the same photo, and on the product page they show at their own shape. If an image can't load, for example offline, a labelled placeholder is shown instead.
 - Tax is a flat 10% and shipping is free. No real payment is taken.
 - Data saved in the browser: `shopease-cart` and `shopease-theme` in `localStorage`, and `shopease-filters` in `sessionStorage`.
 

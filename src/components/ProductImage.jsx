@@ -11,14 +11,14 @@ const fallbackSrc = (label) =>
  * Responsive <img>: serves a size that matches the layout (`sizes`), fades in once
  * loaded, and falls back to a labelled placeholder if the URL fails.
  */
-export default function ProductImage({ src, alt, className = '', eager = false, sizes = '(max-width: 640px) 50vw, 25vw', widths }) {
+export default function ProductImage({ src, alt, className = '', eager = false, sizes = '(max-width: 640px) 50vw, 25vw', widths, ratio = 1 }) {
   const [status, setStatus] = useState('loading');
   const failed = status === 'error';
 
   return (
     <img
-      src={failed ? fallbackSrc(alt) : sized(src, 800)}
-      srcSet={failed ? undefined : srcSet(src, widths)}
+      src={failed ? fallbackSrc(alt) : sized(src, 800, ratio ? Math.round(800 * ratio) : undefined)}
+      srcSet={failed ? undefined : srcSet(src, widths, ratio)}
       sizes={failed ? undefined : sizes}
       alt={alt}
       className={`${className} img-fade ${status !== 'loading' ? 'is-loaded' : ''}`}

@@ -132,7 +132,7 @@
     "rating": 4.5,
     "reviews": 1950,
     "stock": 22,
-    "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800&q=80&fill=blur",
     "oldPrice": 99.99,
     "description": "A rugged, waterproof speaker with punchy bass and a 12-hour battery. Pair two for stereo sound.",
     "features": [
@@ -239,7 +239,7 @@
     "rating": 4.5,
     "reviews": 1103,
     "stock": 16,
-    "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&q=80&fill=blur",
     "description": "A low-profile wireless keyboard with scissor-switch keys and a rechargeable battery that lasts a month.",
     "features": [
       "Scissor-switch keys",
@@ -256,7 +256,7 @@
     "rating": 4.7,
     "reviews": 764,
     "stock": 11,
-    "image": "https://images.unsplash.com/photo-1625948515291-69613efd103f?w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1625948515291-69613efd103f?w=800&q=80&fill=blur",
     "badge": "New",
     "description": "A compact 75% mechanical keyboard with hot-swappable switches and PBT keycaps in a cream colourway.",
     "features": [

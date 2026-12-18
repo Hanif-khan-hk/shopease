@@ -1,0 +1,205 @@
+# ShopEase — Mini E-Commerce Store
+
+A multi-page, stateful e-commerce app built with **React 18**, **React Router v6**, **React Context** and **Framer Motion**. It starts from a static HTML/CSS product card and turns it into a full storefront with filters, a cart saved between visits, checkout with form validation, dark mode and animated page transitions.
+
+![ShopEase home page](screenshots/home-light.png)
+
+---
+
+## Getting started
+
+**Requirements:** Node.js 18 or newer, and npm.
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start the dev server (http://localhost:5173)
+npm run dev
+
+# 3. Build for production (output goes to dist/)
+npm run build
+
+# 4. Preview the production build locally (http://localhost:4173)
+npm run preview
+```
+
+### Deploying
+
+The repo works on both hosts without extra configuration:
+
+- **Vercel:** import the repo and accept the detected **Vite** preset. `vercel.json` rewrites every path to `index.html`, so deep links like `/product/3` work.
+- **Netlify:** set the build command to `npm run build` and the publish directory to `dist`. `public/_redirects` handles client-side routes.
+
+---
+
+## Features
+
+### Pages (React Router)
+| Route | Page |
+| --- | --- |
+| `/` | Home: product listing with filters |
+| `/product/:id` | Product detail, with a "not found" message for unknown IDs |
+| `/cart` | Cart with line items and totals |
+| `/checkout` | Checkout form, then an order success screen |
+| `*` | 404 page |
+
+### Product listing
+- 19 products in [`src/data/products.json`](src/data/products.json), across the categories **audio, wearables, accessories and gadgets**.
+- **Filters sidebar:**
+  - category checkboxes with a count for each category
+  - minimum and maximum price, with a warning when min is higher than max
+  - sort by featured, price (low to high or high to low), name (A–Z or Z–A), or top rated
+- **Search** across product name, category and description.
+- Filter state is handled by **`useReducer`** in [`src/reducers/filtersReducer.js`](src/reducers/filtersReducer.js). It's kept in `sessionStorage`, so filters survive a visit to a product page and back.
+- An empty state with a "Clear all filters" button appears when nothing matches.
+
+### Cart (global state)
+- **`CartContext`** provides `addItem`, `removeItem`, `updateQty` and `clearCart`, plus the derived `totalItems`, `subtotal`, `tax` and `total`.
+- The navbar badge shows the total item count and animates when it changes.
+- The cart is **saved to `localStorage`** and loaded back on page load. Saved data is checked on the way in, so a corrupted value can't crash the app, and open tabs stay in sync.
+- Quantities can't go above a product's stock.
+- The cart page shows line items with quantity steppers, the **subtotal, 10% tax and grand total**, and buttons to remove one item or clear the cart.
+
+### Product detail
+- Reads the `:id` route parameter and looks up the product.
+- A quantity selector and an **Add to Cart** button. The button is disabled once the whole stock is in the cart.
+- **Related products** from the same category are shown below.
+- An unknown ID (for example `/product/999`) shows a 404-style "Product not found" message.
+
+### Checkout
+- **Controlled inputs** for name, email and address.
+- Validation:
+  - every field is required
+  - the email must match `/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/`
+  - minimum lengths for the name and address
+- Errors show after you leave a field and when you submit. Submitting with errors moves focus to the first invalid field.
+- On submit, a short simulated processing step runs, then a **success screen** shows the order number and summary, and the **cart is cleared**.
+
+### UI / UX
+- **Fully responsive.** Below 900px the sidebar becomes an off-canvas drawer, which closes with Esc, a tap outside or the close button. Phones get a 2-column grid.
+- **Dark mode toggle**, saved in `localStorage`. Until you choose, the app follows your OS theme. A small inline script applies the theme before React loads, so there's no white flash.
+- **Toast notifications** on add to cart and remove, with enter and exit animations, a progress bar and a "View cart" link.
+- **Loading skeletons** on the first product load, simulated with `setTimeout`.
+- **The current page's nav link is highlighted** using `NavLink`.
+- **Framer Motion** page transitions, layout animation when the product grid is filtered, and an animated checkmark on the success screen. Users with "reduce motion" enabled in their OS get reduced animation.
+- Accessibility: a skip link, labelled icon buttons, `aria-live` regions for the result count and toasts, and visible focus outlines.
+
+### Bonus checklist
+- [x] `useReducer` for filters
+- [x] Skeleton loading
+- [x] Toast animations
+- [x] Framer Motion transitions
+- [ ] Deployed live URL: ready to deploy (see [Deploying](#deploying)); add your link here.
+
+---
+
+## Screenshots
+
+| Home (light) | Home (dark) |
+| --- | --- |
+| ![Home light](screenshots/home-light.png) | ![Home dark](screenshots/home-dark.png) |
+
+| Loading skeletons | Filters + sort |
+| --- | --- |
+| ![Skeletons](screenshots/loading-skeletons.png) | ![Filtered](screenshots/home-filtered.png) |
+
+| Product detail | Product detail (dark) |
+| --- | --- |
+| ![Product detail](screenshots/product-detail.png) | ![Product detail dark](screenshots/product-detail-dark.png) |
+
+| Cart | Toast notification |
+| --- | --- |
+| ![Cart](screenshots/cart.png) | ![Toast](screenshots/toast.png) |
+
+| Checkout validation | Order success |
+| --- | --- |
+| ![Checkout](screenshots/checkout-validation.png) | ![Success](screenshots/order-success.png) |
+
+| 404 page | Mobile home | Mobile filters drawer | Mobile cart |
+| --- | --- | --- | --- |
+| ![404](screenshots/not-found.png) | ![Mobile home](screenshots/mobile-home.png) | ![Mobile filters](screenshots/mobile-filters.png) | ![Mobile cart](screenshots/mobile-cart.png) |
+
+---
+
+## Project structure
+
+```
+src/
+├── App.jsx                  # Providers, router, animated routes
+├── main.jsx                 # React entry point
+├── index.css                # All styles (starter tokens + dark theme + responsive)
+├── data/
+│   └── products.json        # 19 products
+├── context/
+│   ├── CartContext.jsx      # Cart state (useReducer), localStorage saving, totals
+│   ├── ThemeContext.jsx     # Light/dark theme, saved in localStorage
+│   └── ToastContext.jsx     # Toast queue with auto-dismiss
+├── hooks/
+│   ├── useAddToCart.js      # Add to cart + toast, respects stock
+│   ├── useDocumentTitle.js
+│   ├── useLocalStorage.js
+│   └── useProducts.js       # Simulated loading, categories, price bounds
+├── reducers/
+│   └── filtersReducer.js    # Filter actions and state
+├── utils/
+│   ├── filterProducts.js    # Search / category / price / sort
+│   ├── format.js            # Currency, rounding helpers
+│   └── validation.js        # Checkout validation + email regex
+├── components/
+│   ├── Navbar.jsx           # Active links, cart badge, theme toggle
+│   ├── Filters.jsx          # Sidebar / mobile drawer
+│   ├── SearchBar.jsx
+│   ├── ProductGrid.jsx      # Animated grid + skeletons
+│   ├── ProductCard.jsx      # The starter card, converted to React
+│   ├── ProductCardSkeleton.jsx
+│   ├── ProductImage.jsx     # Fade-in + offline fallback
+│   ├── QuantityStepper.jsx
+│   ├── RelatedProducts.jsx
+│   ├── CartItem.jsx
+│   ├── CartSummary.jsx
+│   ├── CheckoutForm.jsx
+│   ├── ToastContainer.jsx
+│   ├── PageTransition.jsx
+│   ├── EmptyState.jsx
+│   ├── Rating.jsx
+│   ├── Footer.jsx
+│   └── Icons.jsx
+└── pages/
+    ├── Home.jsx
+    ├── ProductDetail.jsx
+    ├── Cart.jsx
+    ├── Checkout.jsx
+    └── NotFound.jsx
+```
+
+### Component tree
+
+```
+App
+├── ThemeProvider
+├── CartProvider
+├── ToastProvider
+└── Router
+    ├── Navbar (cart badge, dark mode toggle)
+    ├── Routes (AnimatePresence)
+    │   ├── Home (Filters, SearchBar, ProductGrid, ProductCard)
+    │   ├── ProductDetail (QuantityStepper, RelatedProducts)
+    │   ├── Cart (CartItem, CartSummary)
+    │   ├── Checkout (CheckoutForm, CartSummary)
+    │   └── NotFound
+    ├── Footer
+    └── ToastContainer
+```
+
+---
+
+## Notes
+
+- Product photos are loaded from Unsplash. If an image can't load, for example offline, a labelled placeholder is shown instead.
+- Tax is a flat 10% and shipping is free. No real payment is taken.
+- Data saved in the browser: `shopease-cart` and `shopease-theme` in `localStorage`, and `shopease-filters` in `sessionStorage`.
+
+## Tech stack
+
+React 18 · React Router 6 · Framer Motion 11 · Vite 5 · plain CSS (custom properties)

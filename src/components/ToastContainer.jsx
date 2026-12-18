@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { TOAST_DURATION_MS, useToast } from '../context/ToastContext';
+import { sized } from '../utils/image';
 import { CheckIcon, CloseIcon, InfoIcon } from './Icons';
 
 export default function ToastContainer() {
@@ -15,14 +16,23 @@ export default function ToastContainer() {
               key={t.id}
               layout
               className={`toast toast--${t.type}`}
-              initial={{ opacity: 0, x: 60, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: 60, scale: 0.95, transition: { duration: 0.2 } }}
-              transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, transition: { duration: 0.15 } }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="toast__icon">{t.type === 'success' ? <CheckIcon size={16} /> : <InfoIcon size={16} />}</span>
+              {t.image ? (
+                <img className="toast__thumb" src={sized(t.image, 120, 120)} alt="" />
+              ) : (
+                <span className="toast__icon">{t.type === 'success' ? <CheckIcon size={16} /> : <InfoIcon size={16} />}</span>
+              )}
               <div className="toast__content">
-                {t.title && <p className="toast__title">{t.title}</p>}
+                {t.title && (
+                  <p className="toast__title">
+                    {t.image && t.type === 'success' && <CheckIcon size={14} />}
+                    {t.title}
+                  </p>
+                )}
                 <p className="toast__message">{t.message}</p>
               </div>
               {t.action && (

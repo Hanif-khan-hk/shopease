@@ -6,12 +6,15 @@ const variants = {
   exit: { opacity: 0, y: -8, transition: { duration: 0.15, ease: 'easeIn' } },
 };
 
-/** Wraps every page so route changes fade/slide via Framer Motion. */
-export default function PageTransition({ children, className = '' }) {
+/**
+ * Wraps every page so route changes fade/slide via Framer Motion.
+ * `contained={false}` lets a page lay out its own full-width sections (the home page).
+ */
+export default function PageTransition({ children, className = '', contained = true }) {
   return (
     <motion.main
       id="main"
-      className={`page container ${className}`}
+      className={`page${contained ? ' container' : ' page--bleed'} ${className}`}
       variants={variants}
       initial="initial"
       animate="animate"

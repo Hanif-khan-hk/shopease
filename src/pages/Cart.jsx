@@ -17,7 +17,7 @@ export default function Cart() {
 
   if (items.length === 0) {
     return (
-      <PageTransition>
+      <PageTransition className="page--narrow">
         <EmptyState
           icon={<CartIcon size={32} />}
           title="Your cart is empty"
@@ -40,7 +40,7 @@ export default function Cart() {
   };
 
   return (
-    <PageTransition>
+    <PageTransition className="page--narrow">
       <div className="page-head">
         <h1 className="page-title">Your cart</h1>
         <p className="page-subtitle">{pluralize(totalItems, 'item')}</p>

@@ -9,5 +9,11 @@ export const roundCents = (value) => Math.round((Number(value) + Number.EPSILON)
 /** "audio" → "Audio" */
 export const capitalize = (text = '') => text.charAt(0).toUpperCase() + text.slice(1);
 
+/** Whole-number discount from the old price, e.g. (159.99 → 129.99) → 19. Returns 0 if no sale. */
+export const discountPercent = (product) =>
+  product.oldPrice && product.oldPrice > product.price
+    ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
+    : 0;
+
 export const pluralize = (count, singular, plural = `${singular}s`) =>
   `${count} ${count === 1 ? singular : plural}`;

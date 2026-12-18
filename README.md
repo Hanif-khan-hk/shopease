@@ -76,13 +76,28 @@ The repo works on both hosts without extra configuration:
 - Errors show after you leave a field and when you submit. Submitting with errors moves focus to the first invalid field.
 - On submit, a short simulated processing step runs, then a **success screen** shows the order number and summary, and the **cart is cleared**.
 
+### Design
+The visual design follows the conventions of leading retail sites (Apple, Nike, Zara, ASOS) and Baymard Institute's e-commerce UX research:
+
+- **Monochrome, photography-led.** Black ink on white (or the reverse in dark mode), set in the Geist typeface with large, tightly spaced headlines. Colour is used only where it means something: an orange "Bestseller" / "Just in" label, a green "% off", and red for errors.
+- **Hero:** one campaign image on a black band that blends into the product photo, so the whole product is visible. The headline sits beside it, with a white "Shop now" button.
+- **Featured** product tiles, **Shop by category** photo cards (click one to filter the grid, click again to clear it) and a split **Limited offer** band.
+- **Product cards** show the same fields in the same order: label, title, category, rating with review count, then price, old price and saving. The "Add to Cart" button appears on hover with a mouse and is always visible as a "+" on touch screens.
+- **Filters**, following Baymard's research:
+  - a counter beside each option
+  - removable chips for applied filters above the results
+  - a full-screen drawer on mobile with a live "Show N results" button
+- **Toasts** show a thumbnail of the product just added to the cart, below the navbar, the way Nike does.
+- The sticky navbar has a **search box**. Searching from any page jumps to the matching products. Footer category links (`/?category=audio`) jump straight to a filtered grid.
+- Images are served at the size the layout needs (`srcset`, WebP/AVIF), so the page loads less data.
+
 ### UI / UX
 - **Fully responsive.** Below 900px the sidebar becomes an off-canvas drawer, which closes with Esc, a tap outside or the close button. Phones get a 2-column grid.
 - **Dark mode toggle**, saved in `localStorage`. Until you choose, the app follows your OS theme. A small inline script applies the theme before React loads, so there's no white flash.
 - **Toast notifications** on add to cart and remove, with enter and exit animations, a progress bar and a "View cart" link.
 - **Loading skeletons** on the first product load, simulated with `setTimeout`.
 - **The current page's nav link is highlighted** using `NavLink`.
-- **Framer Motion** page transitions, layout animation when the product grid is filtered, and an animated checkmark on the success screen. Users with "reduce motion" enabled in their OS get reduced animation.
+- **Framer Motion**, used sparingly: page cross-fades, the product grid re-flowing smoothly when filters change, toast entrances and the success checkmark. Users with "reduce motion" enabled in their OS get reduced animation.
 - Accessibility: a skip link, labelled icon buttons, `aria-live` regions for the result count and toasts, and visible focus outlines.
 
 ### Bonus checklist
@@ -144,10 +159,17 @@ src/
 │   └── filtersReducer.js    # Filter actions and state
 ├── utils/
 │   ├── filterProducts.js    # Search / category / price / sort
-│   ├── format.js            # Currency, rounding helpers
+│   ├── format.js            # Currency, rounding, discount helpers
+│   ├── image.js             # Responsive image URLs (srcset, modern formats)
 │   └── validation.js        # Checkout validation + email regex
 ├── components/
-│   ├── Navbar.jsx           # Active links, cart badge, theme toggle
+│   ├── Navbar.jsx           # Announcement bar, active links, search, cart badge, theme toggle
+│   ├── Hero.jsx             # Campaign hero
+│   ├── FeatureTiles.jsx     # Two featured products
+│   ├── CategoryTiles.jsx    # "Shop by category" photo cards
+│   ├── OfferBanner.jsx      # Limited-offer band
+│   ├── FilterChips.jsx      # Removable applied-filter chips + result count
+│   ├── SectionHeading.jsx
 │   ├── Filters.jsx          # Sidebar / mobile drawer
 │   ├── SearchBar.jsx
 │   ├── ProductGrid.jsx      # Animated grid + skeletons
@@ -183,12 +205,12 @@ App
 └── Router
     ├── Navbar (cart badge, dark mode toggle)
     ├── Routes (AnimatePresence)
-    │   ├── Home (Filters, SearchBar, ProductGrid, ProductCard)
+    │   ├── Home (Hero, FeatureTiles, CategoryTiles, OfferBanner, Filters, FilterChips, SearchBar, ProductGrid, ProductCard)
     │   ├── ProductDetail (QuantityStepper, RelatedProducts)
     │   ├── Cart (CartItem, CartSummary)
     │   ├── Checkout (CheckoutForm, CartSummary)
     │   └── NotFound
-    ├── Footer
+    ├── Footer (features strip)
     └── ToastContainer
 ```
 

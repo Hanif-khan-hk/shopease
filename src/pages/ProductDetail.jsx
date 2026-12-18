@@ -4,14 +4,14 @@ import { useProducts } from '../hooks/useProducts';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useAddToCart } from '../hooks/useAddToCart';
 import { useCart } from '../context/CartContext';
-import { capitalize, formatPrice } from '../utils/format';
+import { capitalize, discountPercent, formatPrice } from '../utils/format';
 import PageTransition from '../components/PageTransition';
 import ProductImage from '../components/ProductImage';
 import QuantityStepper from '../components/QuantityStepper';
 import RelatedProducts from '../components/RelatedProducts';
 import Rating from '../components/Rating';
 import EmptyState from '../components/EmptyState';
-import { ArrowLeftIcon, CheckIcon } from '../components/Icons';
+import { ArrowLeftIcon, ReturnIcon, TruckIcon } from '../components/Icons';
 
 function DetailSkeleton() {
   return (
@@ -36,32 +36,40 @@ function ProductInfo({ product }) {
   const { getQty } = useCart();
   const inCart = getQty(product.id);
   const available = Math.max(0, product.stock - inCart);
+  const off = discountPercent(product);
+
+  const label = product.badge === 'New' ? 'Just in' : product.badge;
 
   return (
     <div className="detail">
       <div className="detail__media">
-        <ProductImage src={product.image} alt={product.title} className="detail__img" eager />
+        <ProductImage
+          src={product.image}
+          alt={product.title}
+          className="detail__img"
+          eager
+          sizes="(max-width: 899px) 100vw, 55vw"
+          widths={[700, 1000, 1400]}
+        />
       </div>
 
       <div className="detail__info">
-        <p className="product__category">{capitalize(product.category)}</p>
-        <h1 className="detail__title">{product.title}</h1>
-        <Rating value={product.rating} reviews={product.reviews} size={16} />
-        <p className="detail__price">{formatPrice(product.price)}</p>
+        <div className="detail__head">
+          {label && <p className="detail__label">{label}</p>}
+          <h1 className="detail__title">{product.title}</h1>
+          <p className="detail__category">{capitalize(product.category)}</p>
+        </div>
+        <Rating value={product.rating} reviews={product.reviews} size={14} />
+        <div className="detail__prices">
+          <p className="detail__price">{formatPrice(product.price)}</p>
+          {off > 0 && (
+            <>
+              <s className="detail__old">{formatPrice(product.oldPrice)}</s>
+              <span className="detail__save">{off}% off</span>
+            </>
+          )}
+        </div>
         <p className="detail__desc">{product.description}</p>
-
-        <ul className="detail__features">
-          {product.features.map((f) => (
-            <li key={f}>
-              <CheckIcon size={16} /> {f}
-            </li>
-          ))}
-        </ul>
-
-        <p className={`stock${product.stock <= 8 ? ' stock--low' : ''}`}>
-          {product.stock <= 8 ? `Only ${product.stock} left in stock` : 'In stock — ships in 1–2 days'}
-          {inCart > 0 && <span className="stock__incart"> · {inCart} in your cart</span>}
-        </p>
 
         <div className="detail__buy">
           <QuantityStepper value={Math.min(qty, Math.max(1, available))} max={Math.max(1, available)} onChange={setQty} />
@@ -77,11 +85,30 @@ function ProductInfo({ product }) {
             {available === 0 ? 'Max quantity in cart' : 'Add to Cart'}
           </button>
         </div>
-        {inCart > 0 && (
-          <Link to="/cart" className="link-btn detail__cart-link">
-            Go to cart →
-          </Link>
-        )}
+
+        <p className={`stock${product.stock <= 8 ? ' stock--low' : ''}`}>
+          {product.stock <= 8 ? `Only ${product.stock} left` : 'In stock'}
+          {inCart > 0 && (
+            <span className="stock__incart">
+              {' '}· {inCart} in your cart ·{' '}
+              <Link to="/cart" className="link-btn detail__cart-link">View cart</Link>
+            </span>
+          )}
+        </p>
+
+        <ul className="detail__perks">
+          <li><TruckIcon size={18} /> Free delivery in 1–2 working days</li>
+          <li><ReturnIcon size={18} /> Free 30-day returns</li>
+        </ul>
+
+        <section className="detail__section" aria-labelledby="highlights-title">
+          <h2 id="highlights-title" className="detail__section-title">Highlights</h2>
+          <ul className="detail__features">
+            {product.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </section>
       </div>
     </div>
   );
@@ -96,7 +123,7 @@ export default function ProductDetail() {
 
   if (!loading && !product) {
     return (
-      <PageTransition>
+      <PageTransition className="page--narrow">
         <EmptyState
           code="404"
           title="Product not found"
@@ -109,7 +136,7 @@ export default function ProductDetail() {
   }
 
   return (
-    <PageTransition>
+    <PageTransition className="page--narrow">
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <Link to="/" className="breadcrumb__back">
           <ArrowLeftIcon size={16} /> Shop
@@ -117,7 +144,7 @@ export default function ProductDetail() {
         {product && (
           <>
             <span aria-hidden="true">/</span>
-            <span>{capitalize(product.category)}</span>
+            <Link to={`/?category=${product.category}`} className="breadcrumb__link">{capitalize(product.category)}</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page" className="breadcrumb__current">{product.title}</span>
           </>

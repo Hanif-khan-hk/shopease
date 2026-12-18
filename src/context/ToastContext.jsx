@@ -19,12 +19,13 @@ export function ToastProvider({ children }) {
 
   /**
    * Shows a toast. `options.type` is "success" | "info" | "error";
-   * `options.action` is an optional { label, to } link (e.g. "View cart").
+   * `options.action` is an optional { label, to } link (e.g. "View cart");
+   * `options.image` shows a product thumbnail instead of an icon.
    */
   const showToast = useCallback(
-    (message, { type = 'success', action, title } = {}) => {
+    (message, { type = 'success', action, title, image } = {}) => {
       const id = nextId++;
-      setToasts((list) => [...list, { id, message, title, type, action }].slice(-MAX_TOASTS));
+      setToasts((list) => [...list, { id, message, title, type, action, image }].slice(-MAX_TOASTS));
       timers.current.set(id, setTimeout(() => dismissToast(id), TOAST_DURATION_MS));
       return id;
     },

@@ -85,7 +85,7 @@ export default function Checkout() {
 
   if (order) {
     return (
-      <PageTransition>
+      <PageTransition className="page--narrow">
         <SuccessScreen order={order} />
       </PageTransition>
     );
@@ -93,7 +93,7 @@ export default function Checkout() {
 
   if (items.length === 0) {
     return (
-      <PageTransition>
+      <PageTransition className="page--narrow">
         <EmptyState
           icon={<CartIcon size={32} />}
           title="Nothing to check out"
@@ -106,7 +106,7 @@ export default function Checkout() {
   }
 
   return (
-    <PageTransition>
+    <PageTransition className="page--narrow">
       <div className="page-head">
         <h1 className="page-title">Checkout</h1>
         <p className="page-subtitle">

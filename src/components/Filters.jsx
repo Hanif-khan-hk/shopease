@@ -8,7 +8,7 @@ import { CloseIcon } from './Icons';
  * Sidebar filters. On desktop it is a sticky sidebar; below 900px it becomes
  * an off-canvas drawer controlled by `open` / `onClose`.
  */
-export default function Filters({ filters, dispatch, categories, categoryCounts, priceBounds, open, onClose, activeCount }) {
+export default function Filters({ filters, dispatch, categories, categoryCounts, priceBounds, open, onClose, activeCount, resultCount }) {
   // Close the drawer with Escape and stop the page scrolling behind it.
   useEffect(() => {
     if (!open) return undefined;
@@ -112,7 +112,7 @@ export default function Filters({ filters, dispatch, categories, categoryCounts,
         </fieldset>
 
         <button type="button" className="btn btn--primary filters__apply" onClick={onClose}>
-          Show results
+          {resultCount === 1 ? 'Show 1 result' : `Show ${resultCount} results`}
         </button>
       </aside>
     </>

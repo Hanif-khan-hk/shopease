@@ -1,11 +1,17 @@
-import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { CATEGORIES, PRICE_BOUNDS, useProducts } from '../hooks/useProducts';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { FILTER_ACTIONS, countActiveFilters, filtersReducer, initialFilters } from '../reducers/filtersReducer';
 import { filterProducts } from '../utils/filterProducts';
-import { pluralize } from '../utils/format';
 import PageTransition from '../components/PageTransition';
+import Hero from '../components/Hero';
+import FeatureTiles from '../components/FeatureTiles';
+import CategoryTiles from '../components/CategoryTiles';
+import OfferBanner from '../components/OfferBanner';
+import SectionHeading from '../components/SectionHeading';
 import Filters from '../components/Filters';
+import FilterChips from '../components/FilterChips';
 import SearchBar from '../components/SearchBar';
 import ProductGrid from '../components/ProductGrid';
 import EmptyState from '../components/EmptyState';
@@ -29,10 +35,31 @@ export default function Home() {
   const { products, loading } = useProducts();
   const [filters, dispatch] = useReducer(filtersReducer, undefined, loadFilters);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const productsRef = useRef(null);
+
+  const scrollToProducts = useCallback(() => {
+    productsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
 
   useEffect(() => {
     sessionStorage.setItem(FILTERS_SESSION_KEY, JSON.stringify(filters));
   }, [filters]);
+
+  // Links into the listing: /?q=term (navbar search) and /?category=audio (footer).
+  // Apply them to the filter state, tidy the URL, then jump to the results.
+  const urlQuery = searchParams.get('q');
+  const urlCategory = searchParams.get('category');
+  useEffect(() => {
+    if (urlQuery === null && urlCategory === null) return undefined;
+    if (urlQuery !== null) dispatch({ type: FILTER_ACTIONS.SET_SEARCH, value: urlQuery });
+    if (urlCategory !== null && CATEGORIES.includes(urlCategory)) {
+      dispatch({ type: FILTER_ACTIONS.SET_CATEGORIES, value: [urlCategory] });
+    }
+    setSearchParams({}, { replace: true });
+    const id = setTimeout(scrollToProducts, 350); // let the page transition finish first
+    return () => clearTimeout(id);
+  }, [urlQuery, urlCategory, setSearchParams, scrollToProducts]);
 
   // If the window grows to desktop size while the mobile drawer is open, close it.
   useEffect(() => {
@@ -52,64 +79,61 @@ export default function Home() {
   );
 
   const activeCount = countActiveFilters(filters);
-  const hasAnyFilter = activeCount > 0 || filters.search.trim() !== '';
   const reset = () => dispatch({ type: FILTER_ACTIONS.RESET });
 
+  const selectCategory = (cat) => {
+    dispatch({ type: FILTER_ACTIONS.SET_CATEGORIES, value: cat ? [cat] : [] });
+    scrollToProducts();
+  };
+
   return (
-    <PageTransition>
-      <section className="hero">
-        <div>
-          <p className="hero__eyebrow">New season · Free shipping</p>
-          <h1 className="hero__title">Tech that keeps up with you.</h1>
-          <p className="hero__text">
-            Headphones, wearables and desk upgrades, picked for everyday use.
-          </p>
+    <PageTransition contained={false}>
+      <Hero onBrowse={scrollToProducts} />
+      <FeatureTiles />
+      <CategoryTiles categories={CATEGORIES} counts={categoryCounts} selected={filters.categories} onSelect={selectCategory} />
+      <OfferBanner />
+
+      <section className="section container shop-section" id="products" ref={productsRef} aria-labelledby="products-title">
+        <SectionHeading title="All products" id="products-title" />
+
+        <div className="shop">
+          <Filters
+            filters={filters}
+            dispatch={dispatch}
+            categories={CATEGORIES}
+            categoryCounts={categoryCounts}
+            priceBounds={PRICE_BOUNDS}
+            open={drawerOpen}
+            onClose={closeDrawer}
+            activeCount={activeCount}
+            resultCount={visible.length}
+          />
+
+          <div className="shop__main">
+            <div className="toolbar">
+              <SearchBar value={filters.search} onChange={(value) => dispatch({ type: FILTER_ACTIONS.SET_SEARCH, value })} />
+              <button type="button" className="btn btn--outline toolbar__filters" onClick={() => setDrawerOpen(true)} aria-expanded={drawerOpen}>
+                <FilterIcon size={18} /> Filters
+                {activeCount > 0 && <span className="pill">{activeCount}</span>}
+              </button>
+            </div>
+
+            <FilterChips filters={filters} dispatch={dispatch} resultCount={visible.length} loading={loading} />
+
+            {!loading && visible.length === 0 ? (
+              <EmptyState
+                icon={<SearchIcon size={36} />}
+                title="No products match"
+                actions={<button type="button" className="btn btn--primary" onClick={reset}>Clear all filters</button>}
+              >
+                Try a different search term, widen the price range or choose another category.
+              </EmptyState>
+            ) : (
+              <ProductGrid products={visible} loading={loading} />
+            )}
+          </div>
         </div>
       </section>
-
-      <div className="shop">
-        <Filters
-          filters={filters}
-          dispatch={dispatch}
-          categories={CATEGORIES}
-          categoryCounts={categoryCounts}
-          priceBounds={PRICE_BOUNDS}
-          open={drawerOpen}
-          onClose={closeDrawer}
-          activeCount={activeCount}
-        />
-
-        <section className="shop__main" aria-label="Products">
-          <div className="toolbar">
-            <SearchBar value={filters.search} onChange={(value) => dispatch({ type: FILTER_ACTIONS.SET_SEARCH, value })} />
-            <button type="button" className="btn btn--ghost toolbar__filters" onClick={() => setDrawerOpen(true)} aria-expanded={drawerOpen}>
-              <FilterIcon size={18} /> Filters
-              {activeCount > 0 && <span className="pill">{activeCount}</span>}
-            </button>
-          </div>
-
-          <p className="results-count" aria-live="polite">
-            {loading ? 'Loading products…' : `Showing ${pluralize(visible.length, 'product')}`}
-            {!loading && hasAnyFilter && (
-              <button type="button" className="link-btn" onClick={reset}>
-                Reset filters
-              </button>
-            )}
-          </p>
-
-          {!loading && visible.length === 0 ? (
-            <EmptyState
-              icon={<SearchIcon size={32} />}
-              title="No products match"
-              actions={<button type="button" className="btn btn--primary" onClick={reset}>Clear all filters</button>}
-            >
-              Try a different search term, widen the price range or pick another category.
-            </EmptyState>
-          ) : (
-            <ProductGrid products={visible} loading={loading} />
-          )}
-        </section>
-      </div>
     </PageTransition>
   );
 }

@@ -101,7 +101,36 @@ export const BagIcon = (p) => (
   </Svg>
 );
 
-export const StarIcon = ({ filled = 1, size = 14, id }) => {
+export const TruckIcon = (p) => (
+  <Svg {...p}>
+    <path d="M1 4h13v11H1zM14 8h4l4 4v3h-8z" />
+    <circle cx="5.5" cy="18" r="2" />
+    <circle cx="17.5" cy="18" r="2" />
+  </Svg>
+);
+
+export const ReturnIcon = (p) => (
+  <Svg {...p}>
+    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+    <path d="M3 3v5h5" />
+  </Svg>
+);
+
+export const ShieldIcon = (p) => (
+  <Svg {...p}>
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    <path d="m9 12 2 2 4-4" />
+  </Svg>
+);
+
+export const SupportIcon = (p) => (
+  <Svg {...p}>
+    <path d="M4 14v-3a8 8 0 0 1 16 0v3" />
+    <path d="M18 19a2 2 0 0 1-2 2h-3M4 14h2.5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2zM20 14h-2.5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5a2 2 0 0 0 2-2z" />
+  </Svg>
+);
+
+export const StarIcon =({ filled = 1, size = 14, id }) => {
   // `filled` is 0–1 so half stars render correctly.
   const gradId = `star-${id}`;
   return (

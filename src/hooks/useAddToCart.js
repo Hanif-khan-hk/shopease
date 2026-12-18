@@ -25,6 +25,7 @@ export function useAddToCart() {
       addItem(product, added);
       showToast(`${added} × ${product.title}`, {
         title: 'Added to cart',
+        image: product.image,
         action: { label: 'View cart', to: '/cart' },
       });
     },

@@ -9,6 +9,7 @@ export const initialFilters = {
 export const FILTER_ACTIONS = {
   SET_SEARCH: 'SET_SEARCH',
   TOGGLE_CATEGORY: 'TOGGLE_CATEGORY',
+  SET_CATEGORIES: 'SET_CATEGORIES',
   SET_MIN_PRICE: 'SET_MIN_PRICE',
   SET_MAX_PRICE: 'SET_MAX_PRICE',
   SET_SORT: 'SET_SORT',
@@ -28,6 +29,8 @@ export function filtersReducer(state, action) {
           : [...state.categories, action.value],
       };
     }
+    case FILTER_ACTIONS.SET_CATEGORIES:
+      return { ...state, categories: action.value };
     case FILTER_ACTIONS.SET_MIN_PRICE:
       return { ...state, minPrice: action.value };
     case FILTER_ACTIONS.SET_MAX_PRICE:

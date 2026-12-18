@@ -9,7 +9,7 @@ export default function RelatedProducts({ product, products, limit = 4 }) {
   return (
     <section className="related" aria-labelledby="related-title">
       <h2 id="related-title" className="section-title">
-        More in {capitalize(product.category)}
+        More from {capitalize(product.category)}
       </h2>
       <div className="products">
         {related.map((p) => (

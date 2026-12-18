@@ -7,7 +7,7 @@ export default function SearchBar({ value, onChange }) {
       <input
         type="search"
         className="search__input"
-        placeholder="Search headphones, watches, keyboards…"
+        placeholder="Search products"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Search products"

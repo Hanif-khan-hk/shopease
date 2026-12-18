@@ -2,6 +2,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import ProductCard from './ProductCard';
 import ProductCardSkeleton from './ProductCardSkeleton';
 
+const ease = [0.22, 1, 0.36, 1];
+
 export default function ProductGrid({ products, loading = false, skeletonCount = 8 }) {
   if (loading) {
     return (
@@ -13,23 +15,24 @@ export default function ProductGrid({ products, loading = false, skeletonCount =
     );
   }
 
+  // Quiet motion: cards fade in, and the grid re-flows smoothly when filters change.
   return (
-    <motion.div className="products" layout>
+    <div className="products">
       <AnimatePresence mode="popLayout" initial={false}>
-        {products.map((product, i) => (
+        {products.map((product) => (
           <motion.div
             key={product.id}
-            layout
+            layout="position"
             className="products__item"
-            initial={{ opacity: 0, y: 16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1, transition: { delay: Math.min(i, 8) * 0.03 } }}
-            exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.15 } }}
-            transition={{ type: 'spring', stiffness: 350, damping: 32 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.3, ease }}
           >
             <ProductCard product={product} />
           </motion.div>
         ))}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }
